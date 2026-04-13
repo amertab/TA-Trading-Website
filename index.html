@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TA Trading Inc — Industrial Equipment & Global Trade</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Hero ─────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: var(--nav-h);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 20%, rgba(255,221,4,0.05) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(255,221,4,0.03) 0%, transparent 60%),
+        var(--bg);
+    }
+
+    .hero__grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%);
+    }
+
+    .hero__corner {
+      position: absolute;
+      bottom: 120px;
+      right: 80px;
+      width: 320px;
+      height: 320px;
+      border: 1px solid rgba(255,221,4,0.1);
+      pointer-events: none;
+    }
+
+    .hero__corner::before {
+      content: '';
+      position: absolute;
+      inset: 24px;
+      border: 1px solid rgba(255,221,4,0.06);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      padding: 0 32px 80px;
+      max-width: 1240px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero__label {
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero__label::before {
+      content: '';
+      width: 32px;
+      height: 1.5px;
+      background: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(4rem, 9.5vw, 9rem);
+      line-height: 0.88;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      margin-bottom: 48px;
+    }
+
+    .hero__title .line-company {
+      display: block;
+      font-size: 0.55em;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      font-weight: 900;
+      margin-bottom: 0.08em;
+      line-height: 0.95;
+      /* black-on-yellow pill for emphasis */
+      background: var(--yellow);
+      color: var(--bg);
+      display: inline-block;
+      padding: 0.04em 0.18em 0.06em;
+    }
+
+    .hero__title .line-main {
+      display: block;
+      font-size: 0.52em;
+      color: var(--white);
+      margin-top: 0.18em;
+      line-height: 1.0;
+    }
+
+    .hero__title .line-2 {
+      color: var(--yellow);
+    }
+
+    .hero__title .line-3 {
+      color: var(--white);
+    }
+
+    .hero__bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .hero__desc {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.75;
+      max-width: 440px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 32px;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero__stats {
+      display: flex;
+      gap: 48px;
+      flex-shrink: 0;
+    }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 48px;
+      right: 32px;
+      writing-mode: vertical-rl;
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero__scroll::before {
+      content: '';
+      width: 1px;
+      height: 48px;
+      background: var(--yellow);
+      animation: scroll-line 2s var(--ease-in-out) infinite;
+    }
+
+    @keyframes scroll-line {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── Ticker ──────────────────────────────────────────── */
+    .ticker {
+      background: var(--yellow);
+      color: var(--bg);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker__track {
+      display: inline-flex;
+      animation: ticker-scroll 28s linear infinite;
+    }
+
+    .ticker__item {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0 48px;
+    }
+
+    .ticker__dot {
+      color: rgba(0,0,0,0.35);
+      padding: 0;
+    }
+
+    @keyframes ticker-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── What We Do ─────────────────────────────────────── */
+    .wwd-section {
+      padding: 120px 0;
+      position: relative;
+    }
+
+    .wwd-section::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--yellow), transparent);
+    }
+
+    .wwd__header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-bottom: 80px;
+    }
+
+    .wwd__cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .wwd__card {
+      background: var(--bg);
+      padding: 48px 40px;
+      position: relative;
+      transition: background 0.25s;
+    }
+
+    .wwd__card:hover {
+      background: var(--bg-raised);
+    }
+
+    .wwd__card:hover .wwd__card-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .wwd__card-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--yellow);
+      margin-bottom: 32px;
+    }
+
+    .wwd__card-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .wwd__card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .wwd__card-arrow {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.2s, transform 0.25s var(--ease-out);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── Brands Section ─────────────────────────────────── */
+    .brands {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brands__grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0;
+    }
+
+    .brand-item {
+      padding: 28px 16px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .brand-item:last-child { border-right: none; }
+
+    .brand-item:hover {
+      color: var(--white);
+      background: var(--bg-raised);
+    }
+
+    /* ── Markets Overview ───────────────────────────────── */
+    .markets-overview {
+      padding: 120px 0;
+    }
+
+    .markets-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-top: 64px;
+    }
+
+    .market-item {
+      background: var(--bg);
+      padding: 40px 36px;
+      transition: background 0.2s;
+    }
+
+    .market-item:hover {
+      background: var(--bg-raised);
+    }
+
+    .market-item__flag {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .market-item__region {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .market-item__desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── CTA Band ────────────────────────────────────────── */
+    .cta-band {
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 100% at 50% 100%, rgba(255,221,4,0.06) 0%, transparent 70%);
+    }
+
+    .cta-band__inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .cta-band__sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 24px auto 40px;
+    }
+
+    @media (max-width: 768px) {
+      .hero__title { font-size: clamp(3rem, 14vw, 5rem); }
+      .hero__corner { display: none; }
+      .hero__stats { gap: 28px; }
+      .wwd__header { grid-template-columns: 1fr; gap: 32px; }
+      .wwd__cards { grid-template-columns: 1fr; }
+      .brands__grid { grid-template-columns: repeat(3, 1fr); }
+      .brands__grid .brand-item:nth-child(3) { border-right: none; }
+      .markets-strip { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .brands__grid { grid-template-columns: 1fr 1fr; }
+      .markets-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────────── -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="assets/images/ta_logo_white.png" alt="TA Trading Inc" />
+      </a>
+      <div class="nav__links">
+        <a href="index.html" class="nav__link active">Home</a>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="services.html" class="nav__link">Services</a>
+        <a href="markets.html" class="nav__link">Markets</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <a href="contact.html" class="nav__cta desktop">Get in Touch</a>
+      <button class="nav__burger" id="burger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="nav__mobile" id="mobile-menu">
+    <a href="index.html" class="nav__mobile-link active">Home</a>
+    <a href="about.html" class="nav__mobile-link">About</a>
+    <a href="services.html" class="nav__mobile-link">Services</a>
+    <a href="markets.html" class="nav__mobile-link">Markets</a>
+    <a href="contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <!-- ── Hero ───────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__grid-overlay"></div>
+    <div class="hero__corner"></div>
+
+    <div class="hero__content">
+      <div class="hero__label">
+        <span class="label">Est. 2003 · Southern California</span>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="line-company">TA Trading Inc.</span>
+        <span class="line-main">
+          Industrial<br/>
+          <span class="line-2">Equipment</span><br/>
+          <span class="line-3">&amp; Global Trade</span>
+        </span>
+      </h1>
+
+      <div class="hero__bottom">
+        <div>
+          <p class="hero__desc">
+            We source, export, and deliver heavy equipment across borders.
+            From the USA to the MENA region — on spec, on time.
+          </p>
+          <div class="hero__actions">
+            <a href="services.html" class="btn btn-primary">
+              What We Do
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+              </svg>
+            </a>
+            <a href="contact.html" class="btn btn-outline">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat reveal">
+            <div class="stat__number">20+</div>
+            <div class="stat__label">Years Active</div>
+          </div>
+          <div class="stat reveal reveal-delay-1">
+            <div class="stat__number">30+</div>
+            <div class="stat__label">US States</div>
+          </div>
+          <div class="stat reveal reveal-delay-2">
+            <div class="stat__number">7</div>
+            <div class="stat__label">Equipment Brands</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Ticker ─────────────────────────────────────────────── -->
+  <div class="ticker">
+    <div class="ticker__track">
+      <span class="ticker__item">Caterpillar</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">John Deere</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Komatsu</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Volvo</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Bobcat</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Case</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Kubota</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Global Trade</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Equipment Export</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">USA to MENA</span>
+      <span class="ticker__dot">·</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker__item">Caterpillar</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">John Deere</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Komatsu</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Volvo</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Bobcat</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Case</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Kubota</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Global Trade</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">Equipment Export</span>
+      <span class="ticker__dot">·</span>
+      <span class="ticker__item">USA to MENA</span>
+      <span class="ticker__dot">·</span>
+    </div>
+  </div>
+
+  <!-- ── What We Do ─────────────────────────────────────────── -->
+  <section class="wwd-section">
+    <div class="container">
+      <div class="wwd__header">
+        <div>
+          <p class="label reveal" style="margin-bottom:16px;">What We Do</p>
+          <h2 class="display-lg reveal reveal-delay-1">
+            Equipment.<br/>
+            Sourcing.<br/>
+            Trade.
+          </h2>
+        </div>
+        <div>
+          <p class="body-lg muted reveal reveal-delay-2" style="margin-bottom:32px;">
+            TA Trading bridges the gap between North American equipment supply
+            and global infrastructure demand. We handle the entire chain —
+            from sourcing to export to final delivery.
+          </p>
+          <a href="services.html" class="btn btn-outline reveal reveal-delay-3">
+            View All Services
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="wwd__cards reveal">
+        <div class="wwd__card">
+          <div class="wwd__card-num">01</div>
+          <h3 class="wwd__card-title">Equipment Sourcing</h3>
+          <p class="wwd__card-desc">We locate and acquire heavy construction equipment from certified dealers across the US and Canada — new and used, at scale.</p>
+          <div class="wwd__card-arrow">
+            Learn more
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </div>
+        </div>
+        <div class="wwd__card">
+          <div class="wwd__card-num">02</div>
+          <h3 class="wwd__card-title">Export & Logistics</h3>
+          <p class="wwd__card-desc">Full-service export management — documentation, freight, customs, and delivery to any port or inland destination worldwide.</p>
+          <div class="wwd__card-arrow">
+            Learn more
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </div>
+        </div>
+        <div class="wwd__card">
+          <div class="wwd__card-num">03</div>
+          <h3 class="wwd__card-title">Cross-Border Trade</h3>
+          <p class="wwd__card-desc">Trade facilitation from any origin to any destination. We navigate regulations, duties, and commercial negotiations globally.</p>
+          <div class="wwd__card-arrow">
+            Learn more
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Brands ─────────────────────────────────────────────── -->
+  <div class="brands">
+    <div class="container">
+      <p class="label-muted" style="margin-bottom:28px;">Equipment Brands We Work With</p>
+      <div class="brands__grid reveal">
+        <div class="brand-item">Caterpillar</div>
+        <div class="brand-item">John Deere</div>
+        <div class="brand-item">Komatsu</div>
+        <div class="brand-item">Volvo CE</div>
+        <div class="brand-item">Bobcat</div>
+        <div class="brand-item">Case</div>
+        <div class="brand-item">Kubota</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Markets ────────────────────────────────────────────── -->
+  <section class="markets-overview">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; margin-bottom:0;">
+        <div>
+          <p class="label reveal" style="margin-bottom:16px;">Global Reach</p>
+          <h2 class="display-lg reveal reveal-delay-1">Markets<br/>We Serve</h2>
+        </div>
+        <a href="markets.html" class="btn btn-outline reveal reveal-delay-2">
+          View All Markets
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="markets-strip reveal reveal-delay-2">
+        <div class="market-item">
+          <div class="market-item__flag">🇺🇸</div>
+          <div class="market-item__region">United States</div>
+          <p class="market-item__desc">Sourcing hub. Active in 30+ states. Headquarters in Southern California.</p>
+        </div>
+        <div class="market-item">
+          <div class="market-item__flag">🇦🇪</div>
+          <div class="market-item__region">UAE · Sharjah</div>
+          <p class="market-item__desc">Regional distribution center. Strategic gateway for MENA operations.</p>
+        </div>
+        <div class="market-item">
+          <div class="market-item__flag">🇸🇾</div>
+          <div class="market-item__region">Syria</div>
+          <p class="market-item__desc">End market for infrastructure rebuild. Heavy equipment delivery direct.</p>
+        </div>
+        <div class="market-item">
+          <div class="market-item__flag">🌍</div>
+          <div class="market-item__region">MENA Region</div>
+          <p class="market-item__desc">Broader Middle East and North Africa — wherever infrastructure demands it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Partners ───────────────────────────────────────────── -->
+  <section class="section-sm" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;">
+        <div class="reveal">
+          <p class="label" style="margin-bottom:16px;">Trusted Partners</p>
+          <h2 class="display-md" style="margin-bottom:20px;">Built on<br/>Strong Relationships</h2>
+          <p class="muted" style="font-size:0.95rem; line-height:1.7; max-width:380px;">
+            We operate alongside industry leaders in equipment dealing, crane services, and tyre supply — delivering a complete logistics ecosystem.
+          </p>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <p class="label-muted" style="margin-bottom:20px;">Key Partners</p>
+          <div class="partner-strip">
+            <div class="partner-badge">Quinn Company (Cat)</div>
+            <div class="partner-badge">Ceylift</div>
+            <div class="partner-badge">Apollo Tyres</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Band ───────────────────────────────────────────── -->
+  <section class="cta-band">
+    <div class="container">
+      <div class="cta-band__inner reveal">
+        <p class="label" style="margin-bottom:16px;">Ready to Move Equipment?</p>
+        <h2 class="display-lg">Delivering Excellence,<br/><span class="accent">Every Time.</span></h2>
+        <p class="cta-band__sub">
+          Tell us what you need. We'll find it, price it, and get it there.
+        </p>
+        <a href="contact.html" class="btn btn-primary">
+          Start a Conversation
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">
+            <img src="assets/images/ta_logo_white.png" alt="TA Trading Inc" />
+          </div>
+          <p class="footer__tagline">Industrial equipment. Global trade. Delivered with precision.</p>
+        </div>
+
+        <div>
+          <p class="footer__col-title">Navigate</p>
+          <div class="footer__links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="markets.html">Markets</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer__col-title">Locations</p>
+          <div class="footer__contact-item">
+            <strong>United States</strong>
+            Southern California, USA
+          </div>
+          <div class="footer__contact-item">
+            <strong>United Arab Emirates</strong>
+            Sharjah, UAE
+          </div>
+        </div>
+
+        <div>
+          <p class="footer__col-title">Contact</p>
+          <div class="footer__contact-item">
+            <strong>Email</strong>
+            <a href="mailto:info@tatradinginc.com" style="color:var(--muted); transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='var(--muted)'">info@tatradinginc.com</a>
+          </div>
+          <div class="footer__contact-item">
+            <strong>Phone</strong>
+            <a href="tel:+17143889102" style="color:var(--muted); transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='var(--muted)'">+1 (714) 388-9102</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2024 TA Trading Inc. All rights reserved.</span>
+        <span>Est. 2003 · Southern California</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Mobile menu
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    burger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => io.observe(r));
+
+    // Trigger hero stats immediately
+    setTimeout(() => {
+      document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
+    }, 300);
+  </script>
+</body>
+</html>

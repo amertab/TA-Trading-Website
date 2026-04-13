@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — TA Trading Inc</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Hero ─────────────────────────────────────────────── */
+    .services-hero {
+      padding-top: calc(var(--nav-h) + 100px);
+      padding-bottom: 80px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .services-hero__bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 50% 70% at 100% 0%, rgba(255,221,4,0.05) 0%, transparent 60%),
+        var(--bg);
+    }
+
+    .services-hero__inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .services-hero__layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-top: 40px;
+    }
+
+    /* ── Service Pillars ────────────────────────────────── */
+    .pillars {
+      padding: 120px 0;
+    }
+
+    .pillar {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 48px;
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+      align-items: start;
+      transition: border-color 0.2s;
+    }
+
+    .pillar:hover {
+      border-top-color: var(--yellow);
+    }
+
+    .pillar:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pillar__num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--yellow);
+      padding-top: 6px;
+    }
+
+    .pillar__body {}
+
+    .pillar__title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .pillar__desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+
+    .pillar__points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 32px;
+    }
+
+    .pillar__point {
+      font-size: 0.875rem;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    .pillar__point::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      background: var(--yellow);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* ── Equipment Brands ────────────────────────────────── */
+    .eq-brands {
+      padding: 100px 0;
+      background: var(--bg-raised);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eq-brands__layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .eq-brands__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .eq-brand-item {
+      background: var(--bg);
+      padding: 32px 24px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .eq-brand-item:hover {
+      background: var(--bg-surface);
+    }
+
+    .eq-brand-item__name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .eq-brand-item__type {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: var(--font-display);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Process ─────────────────────────────────────────── */
+    .process {
+      padding: 120px 0;
+    }
+
+    .process__steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: 72px;
+      position: relative;
+    }
+
+    .process__steps::before {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .process-step {
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    .process-step__dot {
+      width: 48px;
+      height: 48px;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--yellow);
+      background: var(--bg);
+      position: relative;
+      z-index: 1;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .process-step:hover .process-step__dot {
+      border-color: var(--yellow);
+      background: var(--yellow-dim);
+    }
+
+    .process-step__title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .process-step__desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── Partners ────────────────────────────────────────── */
+    .partners-section {
+      padding: 100px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .partners__cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .partner-card {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      padding: 36px;
+      transition: border-color 0.2s;
+    }
+
+    .partner-card:hover {
+      border-color: var(--border-yellow);
+    }
+
+    .partner-card__name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .partner-card__type {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 16px;
+    }
+
+    .partner-card__desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── CTA ─────────────────────────────────────────────── */
+    .services-cta {
+      padding: 100px 0;
+      border-top: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .services-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 100% at 50% 100%, rgba(255,221,4,0.05) 0%, transparent 70%);
+    }
+
+    @media (max-width: 1024px) {
+      .eq-brands__grid { grid-template-columns: repeat(2, 1fr); }
+      .process__steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .process__steps::before { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .services-hero__layout { grid-template-columns: 1fr; gap: 36px; }
+      .pillar { grid-template-columns: 1fr; gap: 16px; }
+      .pillar__points { grid-template-columns: 1fr; }
+      .eq-brands__layout { grid-template-columns: 1fr; }
+      .partners__cards { grid-template-columns: 1fr; }
+      .process__steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav scrolled" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="assets/images/ta_logo_white.png" alt="TA Trading Inc" />
+      </a>
+      <div class="nav__links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="services.html" class="nav__link active">Services</a>
+        <a href="markets.html" class="nav__link">Markets</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <a href="contact.html" class="nav__cta desktop">Get in Touch</a>
+      <button class="nav__burger" id="burger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__mobile" id="mobile-menu">
+    <a href="index.html" class="nav__mobile-link">Home</a>
+    <a href="about.html" class="nav__mobile-link">About</a>
+    <a href="services.html" class="nav__mobile-link active">Services</a>
+    <a href="markets.html" class="nav__mobile-link">Markets</a>
+    <a href="contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <!-- ── Hero ───────────────────────────────────────────────── -->
+  <section class="services-hero">
+    <div class="services-hero__bg"></div>
+    <div class="container services-hero__inner">
+      <p class="label">What We Do</p>
+      <div class="services-hero__layout">
+        <div>
+          <h1 class="display-xl reveal" style="margin-top:24px;">
+            Full-Chain<br/>
+            Equipment<br/>
+            <span class="accent">Trade.</span>
+          </h1>
+        </div>
+        <div class="reveal reveal-delay-2" style="align-self:end;">
+          <p style="font-size:1.05rem; color:rgba(255,255,255,0.6); line-height:1.75; margin-bottom:24px;">
+            We don't just sell equipment. We manage the entire supply chain — from locating the right machine at the right price, to delivering it cleared and ready to work at any global destination.
+          </p>
+          <div style="display:flex; gap:32px; flex-wrap:wrap;">
+            <div class="stat">
+              <div class="stat__number">3</div>
+              <div class="stat__label">Core Services</div>
+            </div>
+            <div class="stat">
+              <div class="stat__number">7</div>
+              <div class="stat__label">Equipment Brands</div>
+            </div>
+            <div class="stat">
+              <div class="stat__number">3</div>
+              <div class="stat__label">Key Partners</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Service Pillars ────────────────────────────────────── -->
+  <section class="pillars">
+    <div class="container">
+
+      <div class="pillar reveal">
+        <div class="pillar__num">01</div>
+        <div class="pillar__body">
+          <h2 class="pillar__title">Equipment Sourcing</h2>
+          <p class="pillar__desc">
+            We have deep sourcing networks across 30+ US states and Canada. Whether it's a single bulldozer or a fleet of excavators, we identify the right equipment — at the right spec, age, and price point.
+          </p>
+          <div class="pillar__points">
+            <span class="pillar__point">New and used equipment</span>
+            <span class="pillar__point">Certified condition assessment</span>
+            <span class="pillar__point">30+ US states coverage</span>
+            <span class="pillar__point">Canada sourcing capability</span>
+            <span class="pillar__point">Caterpillar authorized dealer access</span>
+            <span class="pillar__point">Bulk fleet procurement</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillar reveal">
+        <div class="pillar__num">02</div>
+        <div class="pillar__body">
+          <h2 class="pillar__title">Export & Logistics</h2>
+          <p class="pillar__desc">
+            Full-service export management. We handle every step from the seller's yard to the buyer's site — freight, customs documentation, port handling, and final delivery.
+          </p>
+          <div class="pillar__points">
+            <span class="pillar__point">Export documentation & compliance</span>
+            <span class="pillar__point">International freight coordination</span>
+            <span class="pillar__point">Port handling & RORO/container</span>
+            <span class="pillar__point">Customs clearance support</span>
+            <span class="pillar__point">Inland delivery to final site</span>
+            <span class="pillar__point">UAE regional hub (Sharjah)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillar reveal">
+        <div class="pillar__num">03</div>
+        <div class="pillar__body">
+          <h2 class="pillar__title">Cross-Border Trade</h2>
+          <p class="pillar__desc">
+            Beyond equipment — we facilitate complex cross-border transactions. We navigate import/export regulations, manage commercial negotiations, and execute trades from any origin to any destination.
+          </p>
+          <div class="pillar__points">
+            <span class="pillar__point">USA, Canada, India origins</span>
+            <span class="pillar__point">MENA, EU, Asia destinations</span>
+            <span class="pillar__point">Regulatory navigation</span>
+            <span class="pillar__point">Commercial negotiation</span>
+            <span class="pillar__point">Trade finance facilitation</span>
+            <span class="pillar__point">Multi-leg shipment management</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Equipment Brands ───────────────────────────────────── -->
+  <section class="eq-brands">
+    <div class="container">
+      <div class="eq-brands__layout">
+        <div>
+          <p class="label reveal" style="margin-bottom:16px;">Equipment Portfolio</p>
+          <h2 class="display-md reveal reveal-delay-1" style="margin-bottom:20px;">The Brands<br/>We Move</h2>
+          <p class="muted reveal reveal-delay-2" style="font-size:0.9rem; line-height:1.7;">
+            We work with world-leading heavy equipment manufacturers — sourcing machines that are proven, serviceable, and in demand globally.
+          </p>
+        </div>
+        <div class="eq-brands__grid reveal reveal-delay-1">
+          <div class="eq-brand-item">
+            <div class="eq-brand-item__name">Caterpillar</div>
+            <div class="eq-brand-item__type">Earth Moving</div>
+          </div>
+          <div class="eq-brand-item">
+            <div class="eq-brand-item__name">John Deere</div>
+            <div class="eq-brand-item__type">Construction</div>
+          </div>
+          <div class="eq-brand-item">
+            <div class="eq-brand-item__name">Komatsu</div>
+            <div class="eq-brand-item__type">Earth Moving</div>
+          </div>
+          <div class="eq-brand-item">
+            <div class="eq-brand-item__name">Volvo CE</div>
+            <div class="eq-brand-item__type">Construction</div>
+          </div>
+          <div class="eq-brand-item">
+            <div class="eq-brand-item__name">Bobcat</div>
+            <div class="eq-brand-item__type">Compact Equipment</div>
+          </div>
+          <div class="eq-brand-item">
+            <div class="eq-brand-item__name">Case</div>
+            <div class="eq-brand-item__type">Construction</div>
+          </div>
+          <div class="eq-brand-item">
+            <div class="eq-brand-item__name">Kubota</div>
+            <div class="eq-brand-item__type">Compact / Agri</div>
+          </div>
+          <div class="eq-brand-item" style="background:var(--yellow-dim); cursor:default;">
+            <div class="eq-brand-item__name" style="color:var(--yellow); font-size:0.75rem;">+More on request</div>
+            <div class="eq-brand-item__type">Any Brand</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Process ────────────────────────────────────────────── -->
+  <section class="process">
+    <div class="container">
+      <p class="label reveal" style="margin-bottom:16px;">How It Works</p>
+      <h2 class="display-lg reveal reveal-delay-1">The Process</h2>
+
+      <div class="process__steps reveal reveal-delay-2">
+        <div class="process-step">
+          <div class="process-step__dot">01</div>
+          <h3 class="process-step__title">Inquiry</h3>
+          <p class="process-step__desc">Client specifies equipment type, quantity, spec, and destination.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step__dot">02</div>
+          <h3 class="process-step__title">Sourcing</h3>
+          <p class="process-step__desc">We search our dealer network across 30+ states to find the right match.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step__dot">03</div>
+          <h3 class="process-step__title">Quote</h3>
+          <p class="process-step__desc">We provide a full landed-cost quote — equipment, freight, and duties included.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step__dot">04</div>
+          <h3 class="process-step__title">Export</h3>
+          <p class="process-step__desc">We manage all documentation, freight, and customs from origin to destination.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step__dot">05</div>
+          <h3 class="process-step__title">Delivery</h3>
+          <p class="process-step__desc">Equipment arrives cleared, documented, and ready to operate on-site.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Partners ───────────────────────────────────────────── -->
+  <section class="partners-section">
+    <div class="container">
+      <p class="label reveal" style="margin-bottom:16px;">Partners</p>
+      <h2 class="display-lg reveal reveal-delay-1">Who We Work<br/>Alongside</h2>
+
+      <div class="partners__cards">
+        <div class="partner-card reveal reveal-delay-1">
+          <p class="partner-card__type">Equipment Dealer</p>
+          <h3 class="partner-card__name">Quinn Company</h3>
+          <p class="partner-card__desc">Authorized Caterpillar dealer in Southern California. Our primary access point for new Cat equipment and a long-standing commercial relationship.</p>
+        </div>
+        <div class="partner-card reveal reveal-delay-2">
+          <p class="partner-card__type">Crane & Lifting Services</p>
+          <h3 class="partner-card__name">Ceylift</h3>
+          <p class="partner-card__desc">Crane service and heavy lifting partner. Works alongside our operations for on-site equipment placement and specialized transport requirements.</p>
+        </div>
+        <div class="partner-card reveal reveal-delay-3">
+          <p class="partner-card__type">Tyre Supply</p>
+          <h3 class="partner-card__name">Apollo Tyres</h3>
+          <p class="partner-card__desc">Industrial tyre supply for equipment maintenance and outfitting. A key link in ensuring delivered machines are operationally ready.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ────────────────────────────────────────────────── -->
+  <section class="services-cta">
+    <div class="container">
+      <div style="text-align:center; position:relative; z-index:1;" class="reveal">
+        <p class="label" style="margin-bottom:16px;">Have a Requirement?</p>
+        <h2 class="display-lg" style="margin-bottom:24px;">Tell Us What<br/>You <span class="accent">Need.</span></h2>
+        <p style="font-size:1rem; color:var(--muted); max-width:400px; margin:0 auto 36px; line-height:1.75;">
+          Give us a spec. We'll find it, price it, and move it — anywhere in the world.
+        </p>
+        <a href="contact.html" class="btn btn-primary">
+          Submit an Inquiry
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo"><img src="assets/images/ta_logo_white.png" alt="TA Trading Inc" /></div>
+          <p class="footer__tagline">Industrial equipment. Global trade. Delivered with precision.</p>
+        </div>
+        <div>
+          <p class="footer__col-title">Navigate</p>
+          <div class="footer__links">
+            <a href="index.html">Home</a><a href="about.html">About</a>
+            <a href="services.html">Services</a><a href="markets.html">Markets</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer__col-title">Locations</p>
+          <div class="footer__contact-item"><strong>United States</strong>Southern California, USA</div>
+          <div class="footer__contact-item"><strong>United Arab Emirates</strong>Sharjah, UAE</div>
+        </div>
+        <div>
+          <p class="footer__col-title">Contact</p>
+          <div class="footer__contact-item"><strong>Email</strong><a href="mailto:info@tatrading.com" style="color:var(--muted)">info@tatrading.com</a></div>
+          <div class="footer__contact-item"><strong>Phone</strong><a href="tel:+17143889102" style="color:var(--muted)">+1 (714) 388-9102</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2024 TA Trading Inc. All rights reserved.</span>
+        <span>Est. 2003 · Southern California</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
+    document.getElementById('burger').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(r => io.observe(r));
+  </script>
+</body>
+</html>

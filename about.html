@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — TA Trading Inc</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Page Hero ──────────────────────────────────────── */
+    .about-hero {
+      padding-top: calc(var(--nav-h) + 100px);
+      padding-bottom: 80px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-hero__bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 90% 0%, rgba(255,221,4,0.05) 0%, transparent 60%),
+        var(--bg);
+      pointer-events: none;
+    }
+
+    .about-hero__grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%);
+    }
+
+    .about-hero__inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-hero__layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: end;
+      margin-top: 48px;
+    }
+
+    .about-hero__tagline {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+
+    .about-hero__right p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    /* ── Timeline / History ─────────────────────────────── */
+    .history {
+      padding: 120px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history__layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 80px;
+    }
+
+    .history__sticky {
+      position: sticky;
+      top: calc(var(--nav-h) + 40px);
+      align-self: start;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+      margin-left: 8px;
+    }
+
+    .timeline-item {
+      padding: 0 0 52px 40px;
+      position: relative;
+    }
+
+    /* Yellow square dot on the line */
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      width: 13px;
+      height: 13px;
+      border: 1.5px solid var(--yellow);
+      background: var(--bg);
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item__year {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item__title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item__desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── Values ─────────────────────────────────────────── */
+    .values {
+      padding: 120px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .values__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-top: 64px;
+    }
+
+    .value-item {
+      background: var(--bg);
+      padding: 48px 40px;
+    }
+
+    .value-item__num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 3rem;
+      letter-spacing: -0.04em;
+      color: var(--yellow);
+      opacity: 0.2;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .value-item__title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+
+    .value-item__desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── Team ────────────────────────────────────────────── */
+    .team {
+      padding: 120px 0;
+    }
+
+    .team__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 64px;
+    }
+
+    .team-card {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-card__photo {
+      aspect-ratio: 3/4;
+      background: var(--bg-surface);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-card__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: grayscale(60%) contrast(1.05) brightness(0.88);
+    }
+
+    /* Dark gradient overlay fading to card body */
+    .team-card__photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, transparent 55%, var(--bg-raised) 100%),
+        linear-gradient(to bottom right, rgba(255,221,4,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .team-card__photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-raised) 100%);
+      position: relative;
+    }
+
+    .team-card__photo-placeholder::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(to top, var(--bg-raised), transparent);
+    }
+
+    .team-card__photo-initials {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 5rem;
+      letter-spacing: -0.04em;
+      color: rgba(255,255,255,0.06);
+      text-transform: uppercase;
+    }
+
+    .team-card__body {
+      padding: 36px 40px;
+    }
+
+    .team-card__role {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 12px;
+    }
+
+    .team-card__name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .team-card__bio {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .team-card__accent {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 3px;
+      height: 80px;
+      background: var(--yellow);
+    }
+
+    /* ── CTA ─────────────────────────────────────────────── */
+    .about-cta {
+      padding: 100px 0;
+      border-top: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 100% at 50% 100%, rgba(255,221,4,0.05) 0%, transparent 70%);
+    }
+
+    @media (max-width: 900px) {
+      .about-hero__layout { grid-template-columns: 1fr; gap: 40px; }
+      .history__layout { grid-template-columns: 1fr; gap: 48px; }
+      .history__sticky { position: static; }
+      .values__grid { grid-template-columns: 1fr; }
+      .team__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────────── -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="assets/images/ta_logo_white.png" alt="TA Trading Inc" />
+      </a>
+      <div class="nav__links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="about.html" class="nav__link active">About</a>
+        <a href="services.html" class="nav__link">Services</a>
+        <a href="markets.html" class="nav__link">Markets</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <a href="contact.html" class="nav__cta desktop">Get in Touch</a>
+      <button class="nav__burger" id="burger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__mobile" id="mobile-menu">
+    <a href="index.html" class="nav__mobile-link">Home</a>
+    <a href="about.html" class="nav__mobile-link active">About</a>
+    <a href="services.html" class="nav__mobile-link">Services</a>
+    <a href="markets.html" class="nav__mobile-link">Markets</a>
+    <a href="contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <!-- ── Hero ───────────────────────────────────────────────── -->
+  <section class="about-hero">
+    <div class="about-hero__bg"></div>
+    <div class="about-hero__grid"></div>
+    <div class="container about-hero__inner">
+      <p class="label">About Us</p>
+      <div class="about-hero__layout">
+        <div>
+          <h1 class="about-hero__tagline reveal">
+            Twenty Years.<br/>
+            One <span class="accent">Standard.</span>
+          </h1>
+        </div>
+        <div class="about-hero__right reveal reveal-delay-2">
+          <p>
+            TA Trading Inc was founded in 2003 in Southern California with a clear mission: make heavy equipment accessible across borders, without compromise on quality, price, or timing.
+          </p>
+          <p>
+            We operate as a lean, expert team — deeply networked in US equipment markets and equally at home navigating the complexities of international trade. Every transaction reflects the same standard: excellence, every time.
+          </p>
+          <div style="display:flex; gap:40px; margin-top:36px; flex-wrap:wrap;">
+            <div class="stat">
+              <div class="stat__number">2003</div>
+              <div class="stat__label">Founded</div>
+            </div>
+            <div class="stat">
+              <div class="stat__number">USA</div>
+              <div class="stat__label">Headquarters</div>
+            </div>
+            <div class="stat">
+              <div class="stat__number">MENA</div>
+              <div class="stat__label">Primary Export Region</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── History / Timeline ─────────────────────────────────── -->
+  <section class="history">
+    <div class="container">
+      <div class="history__layout">
+        <div class="history__sticky">
+          <p class="label reveal" style="margin-bottom:16px;">Our History</p>
+          <h2 class="display-md reveal reveal-delay-1">Building<br/>Over<br/>Two Decades</h2>
+          <p class="muted reveal reveal-delay-2" style="font-size:0.9rem; line-height:1.7; margin-top:20px;">
+            A focused trajectory — from local equipment trade to international supply chains.
+          </p>
+        </div>
+
+        <div class="timeline reveal reveal-delay-1">
+          <div class="timeline-item">
+            <div class="timeline-item__year">2003</div>
+            <h3 class="timeline-item__title">Founded in Southern California</h3>
+            <p class="timeline-item__desc">Radwan Tabban establishes TA Trading Inc with a focus on sourcing used industrial equipment within the US market.</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-item__year">2007</div>
+            <h3 class="timeline-item__title">First Export Operations</h3>
+            <p class="timeline-item__desc">Expanded into cross-border trade, establishing export routes to the Middle East — beginning what would become our primary growth corridor.</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-item__year">2012</div>
+            <h3 class="timeline-item__title">UAE Regional Presence</h3>
+            <p class="timeline-item__desc">Opened regional operations in Sharjah, UAE — creating a distribution and logistics hub to serve the broader MENA region.</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-item__year">2016</div>
+            <h3 class="timeline-item__title">Key Dealer Partnerships</h3>
+            <p class="timeline-item__desc">Formalized relationships with Quinn Company (authorized Caterpillar dealer) and other leading North American equipment suppliers.</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-item__year">2020</div>
+            <h3 class="timeline-item__title">Strategy & Operations Expansion</h3>
+            <p class="timeline-item__desc">Amer Tabban joins as Head of Strategy & Operations, scaling sourcing capabilities and trade operations across 30+ US states.</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-item__year">2024</div>
+            <div style="position:relative;">
+              <div class="timeline-item__dot"></div>
+              <div class="timeline-item__content">
+                <h3 class="timeline-item__title">Present</h3>
+                <p class="timeline-item__desc">Active in US, UAE, Syria, and the broader MENA region. Delivering heavy equipment and facilitating trade with precision and reliability.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Values ─────────────────────────────────────────────── -->
+  <section class="values">
+    <div class="container">
+      <p class="label reveal" style="margin-bottom:16px;">What Drives Us</p>
+      <h2 class="display-lg reveal reveal-delay-1">Our<br/>Principles</h2>
+
+      <div class="values__grid reveal reveal-delay-2">
+        <div class="value-item">
+          <div class="value-item__num">01</div>
+          <h3 class="value-item__title">Direct & Honest</h3>
+          <p class="value-item__desc">No fluff. No overselling. We tell clients what the equipment is, what it costs, and what they can expect. Trust is built on transparency.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-item__num">02</div>
+          <h3 class="value-item__title">Precise Execution</h3>
+          <p class="value-item__desc">Every shipment, every document, every customs clearance — handled with meticulous care. We operate like the equipment we sell: reliably.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-item__num">03</div>
+          <h3 class="value-item__title">Global Thinking</h3>
+          <p class="value-item__desc">We understand different markets, different regulations, and different needs. Our edge is the ability to bridge North American supply with global demand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Team ───────────────────────────────────────────────── -->
+  <section class="team" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <p class="label reveal" style="margin-bottom:16px;">Leadership</p>
+      <h2 class="display-lg reveal reveal-delay-1">The Team</h2>
+
+      <div class="team__grid">
+        <div class="team-card reveal reveal-delay-1">
+          <div class="team-card__accent"></div>
+          <div class="team-card__photo">
+            <img src="assets/images/Radwan Tabban Profile Pic.png" alt="Radwan Tabban — Founder & CEO" />
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__role">Founder & Chief Executive Officer</p>
+            <h3 class="team-card__name">Radwan<br/>Tabban</h3>
+            <p class="team-card__bio">
+              Radwan founded TA Trading Inc in 2003 with deep roots in international commerce and a precise understanding of equipment markets. Over two decades, he has built a company on direct relationships, hard-won expertise, and an unwavering commitment to delivering results.
+              <br/><br/>
+              His network spans equipment dealers across 30+ US states, logistics partners in the UAE, and end clients throughout the MENA region.
+            </p>
+          </div>
+        </div>
+
+        <div class="team-card reveal reveal-delay-2">
+          <div class="team-card__accent"></div>
+          <div class="team-card__photo">
+            <img src="assets/images/Amer Tabban Profile Pic.JPG" alt="Amer Tabban — Head of Strategy & Operations" />
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__role">Head of Strategy & Operations</p>
+            <h3 class="team-card__name">Amer<br/>Tabban</h3>
+            <p class="team-card__bio">
+              Amer drives the strategic and operational direction of TA Trading. He oversees sourcing pipelines, trade facilitation processes, and market expansion initiatives — bringing a structured, data-informed approach to an industry built on relationships.
+              <br/><br/>
+              His work bridges North American supply chains with international demand, ensuring the company delivers on its commitments at every stage.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ────────────────────────────────────────────────── -->
+  <section class="about-cta">
+    <div class="container">
+      <div style="text-align:center; position:relative; z-index:1;" class="reveal">
+        <p class="label" style="margin-bottom:16px;">Work With Us</p>
+        <h2 class="display-lg" style="margin-bottom:24px;">Let's Move<br/><span class="accent">Something Big.</span></h2>
+        <p style="font-size:1rem; color:var(--muted); max-width:420px; margin:0 auto 36px; line-height:1.75;">
+          Whether you need one machine or a full fleet — we have the sourcing reach and trade expertise to deliver.
+        </p>
+        <a href="contact.html" class="btn btn-primary">
+          Get in Touch
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">
+            <img src="assets/images/ta_logo_white.png" alt="TA Trading Inc" />
+          </div>
+          <p class="footer__tagline">Industrial equipment. Global trade. Delivered with precision.</p>
+        </div>
+        <div>
+          <p class="footer__col-title">Navigate</p>
+          <div class="footer__links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="markets.html">Markets</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer__col-title">Locations</p>
+          <div class="footer__contact-item"><strong>United States</strong>Southern California, USA</div>
+          <div class="footer__contact-item"><strong>United Arab Emirates</strong>Sharjah, UAE</div>
+        </div>
+        <div>
+          <p class="footer__col-title">Contact</p>
+          <div class="footer__contact-item"><strong>Email</strong><a href="mailto:info@tatrading.com" style="color:var(--muted)">info@tatrading.com</a></div>
+          <div class="footer__contact-item"><strong>Phone</strong><a href="tel:+17143889102" style="color:var(--muted)">+1 (714) 388-9102</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2024 TA Trading Inc. All rights reserved.</span>
+        <span>Est. 2003 · Southern California</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    nav.classList.add('scrolled');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
+    document.getElementById('burger').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(r => io.observe(r));
+  </script>
+</body>
+</html>

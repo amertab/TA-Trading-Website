@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markets — TA Trading Inc</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Hero ─────────────────────────────────────────────── */
+    .markets-hero {
+      padding-top: calc(var(--nav-h) + 100px);
+      padding-bottom: 80px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .markets-hero__bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 50%, rgba(255,221,4,0.05) 0%, transparent 60%),
+        var(--bg);
+    }
+
+    .markets-hero__grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    .markets-hero__layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-top: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Map Visualization ──────────────────────────────── */
+    .map-section {
+      padding: 0;
+      background: var(--bg-raised);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .map-section__inner {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      min-height: 520px;
+    }
+
+    .map-visual {
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 60px;
+    }
+
+    .map-visual__bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .map-visual__content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .map-route-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+      row-gap: 24px;
+    }
+
+    .map-node {
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .map-node__flag {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .map-node__label {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .map-node__sub {
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+    }
+
+    .map-arrow {
+      color: var(--yellow);
+      font-size: 1.5rem;
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+
+    .map-stats {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px;
+      gap: 40px;
+    }
+
+    /* ── Market Deep Dives ──────────────────────────────── */
+    .market-deep {
+      padding: 120px 0;
+    }
+
+    .market-entry {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .market-entry:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .market-entry__meta {
+      position: sticky;
+      top: calc(var(--nav-h) + 32px);
+    }
+
+    .market-entry__flag {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .market-entry__region {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .market-entry__role {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 24px;
+    }
+
+    .market-entry__stat-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .mini-stat {
+      border-left: 2px solid var(--border);
+      padding-left: 16px;
+    }
+
+    .mini-stat__val {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    .mini-stat__label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-family: var(--font-display);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .market-entry__body h3 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      margin-top: 36px;
+    }
+
+    .market-entry__body h3:first-child {
+      margin-top: 0;
+    }
+
+    .market-entry__body p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .market-entry__body ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .market-entry__body li {
+      font-size: 0.875rem;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+
+    .market-entry__body li::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      background: var(--yellow);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* ── Summary Band ────────────────────────────────────── */
+    .markets-summary {
+      padding: 100px 0;
+      background: var(--bg-raised);
+      border-top: 1px solid var(--border);
+    }
+
+    .markets-summary__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-top: 64px;
+    }
+
+    .summary-item {
+      background: var(--bg-raised);
+      padding: 36px 28px;
+    }
+
+    .summary-item__icon {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+    }
+
+    .summary-item__title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .summary-item__desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── CTA ─────────────────────────────────────────────── */
+    .markets-cta {
+      padding: 100px 0;
+      border-top: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .markets-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 100% at 50% 100%, rgba(255,221,4,0.05) 0%, transparent 70%);
+    }
+
+    @media (max-width: 1024px) {
+      .map-section__inner { grid-template-columns: 1fr; }
+      .map-stats { flex-direction: row; flex-wrap: wrap; gap: 28px; padding: 40px; }
+      .markets-summary__grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .markets-hero__layout { grid-template-columns: 1fr; gap: 36px; }
+      .market-entry { grid-template-columns: 1fr; gap: 32px; }
+      .market-entry__meta { position: static; }
+      .markets-summary__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav scrolled" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="assets/images/ta_logo_white.png" alt="TA Trading Inc" />
+      </a>
+      <div class="nav__links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="services.html" class="nav__link">Services</a>
+        <a href="markets.html" class="nav__link active">Markets</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <a href="contact.html" class="nav__cta desktop">Get in Touch</a>
+      <button class="nav__burger" id="burger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__mobile" id="mobile-menu">
+    <a href="index.html" class="nav__mobile-link">Home</a>
+    <a href="about.html" class="nav__mobile-link">About</a>
+    <a href="services.html" class="nav__mobile-link">Services</a>
+    <a href="markets.html" class="nav__mobile-link active">Markets</a>
+    <a href="contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <!-- ── Hero ───────────────────────────────────────────────── -->
+  <section class="markets-hero">
+    <div class="markets-hero__bg"></div>
+    <div class="markets-hero__grid-overlay"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <p class="label">Global Markets</p>
+      <div class="markets-hero__layout">
+        <div>
+          <h1 class="display-xl reveal" style="margin-top:24px;">
+            From the USA.<br/>
+            To the <span class="accent">World.</span>
+          </h1>
+        </div>
+        <div class="reveal reveal-delay-2" style="align-self:end;">
+          <p style="font-size:1.05rem; color:rgba(255,255,255,0.6); line-height:1.75;">
+            TA Trading operates at the intersection of North American supply and global infrastructure demand. Our trade routes connect the world's most productive equipment markets to the regions that need it most.
+          </p>
+          <div style="display:flex;gap:36px;flex-wrap:wrap;margin-top:32px;">
+            <div class="stat"><div class="stat__number">4</div><div class="stat__label">Key Markets</div></div>
+            <div class="stat"><div class="stat__number">30+</div><div class="stat__label">US States</div></div>
+            <div class="stat"><div class="stat__number">3</div><div class="stat__label">Continents</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Trade Route Visualization ─────────────────────────── -->
+  <div class="map-section">
+    <div class="map-section__inner">
+      <div class="map-visual reveal">
+        <div class="map-visual__bg"></div>
+        <div class="map-visual__content">
+          <p class="label-muted" style="margin-bottom:36px;">Primary Trade Route</p>
+          <div class="map-route-visual">
+            <div class="map-node">
+              <span class="map-node__flag">🇺🇸</span>
+              <div class="map-node__label">USA</div>
+              <div class="map-node__sub">Source</div>
+            </div>
+            <div class="map-arrow">→</div>
+            <div class="map-node">
+              <span class="map-node__flag">🇨🇦</span>
+              <div class="map-node__label">Canada</div>
+              <div class="map-node__sub">Source</div>
+            </div>
+            <div class="map-arrow">→</div>
+            <div class="map-node">
+              <span class="map-node__flag">🇦🇪</span>
+              <div class="map-node__label">UAE</div>
+              <div class="map-node__sub">Hub</div>
+            </div>
+            <div class="map-arrow">→</div>
+            <div class="map-node">
+              <span class="map-node__flag">🌍</span>
+              <div class="map-node__label">MENA</div>
+              <div class="map-node__sub">Destination</div>
+            </div>
+          </div>
+          <p style="margin-top:40px; font-size:0.75rem; color:rgba(255,255,255,0.2); font-family:var(--font-display); letter-spacing:0.12em; text-transform:uppercase;">
+            Any Origin · Any Destination
+          </p>
+        </div>
+      </div>
+
+      <div class="map-stats">
+        <div>
+          <p class="label-muted" style="margin-bottom:20px;">Market Snapshot</p>
+        </div>
+        <div class="stat">
+          <div class="stat__number">USA</div>
+          <div class="stat__label">30+ States · Primary Sourcing</div>
+        </div>
+        <div class="stat">
+          <div class="stat__number">UAE</div>
+          <div class="stat__label">Sharjah · Regional Hub</div>
+        </div>
+        <div class="stat">
+          <div class="stat__number">SYR</div>
+          <div class="stat__label">Syria · Infrastructure Market</div>
+        </div>
+        <div class="stat">
+          <div class="stat__number">MENA</div>
+          <div class="stat__label">Broader Region · Active</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Market Deep Dives ──────────────────────────────────── -->
+  <section class="market-deep">
+    <div class="container">
+
+      <!-- USA -->
+      <div class="market-entry reveal">
+        <div class="market-entry__meta">
+          <span class="market-entry__flag">🇺🇸</span>
+          <div class="market-entry__region">United States</div>
+          <p class="market-entry__role">Primary Sourcing Hub</p>
+          <div class="market-entry__stat-mini">
+            <div class="mini-stat">
+              <div class="mini-stat__val">30+</div>
+              <div class="mini-stat__label">States Active</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat__val">SoCal</div>
+              <div class="mini-stat__label">HQ Location</div>
+            </div>
+          </div>
+        </div>
+        <div class="market-entry__body">
+          <h3>Role in Our Operations</h3>
+          <p>The United States is the heart of TA Trading's sourcing engine. Based in Southern California, we tap into one of the world's largest used equipment markets — with active sourcing relationships spanning more than 30 states.</p>
+
+          <h3>What We Source Here</h3>
+          <ul>
+            <li>New and used heavy construction equipment from authorized dealers</li>
+            <li>Caterpillar, John Deere, Komatsu, Volvo, Bobcat, Case, and Kubota machines</li>
+            <li>Single units through full fleet acquisitions</li>
+            <li>Auction purchases and private dealer sales</li>
+          </ul>
+
+          <h3>Key Partnerships</h3>
+          <p>Our relationship with Quinn Company — the authorized Caterpillar dealer in Southern California — gives us direct, competitive access to Cat iron across a wide range of categories. We also work with independent dealers and auction platforms throughout the country.</p>
+
+          <h3>Logistics Strength</h3>
+          <p>Southern California's port infrastructure — including the Port of Los Angeles and Port of Long Beach — makes it one of the most efficient export points on the Pacific. We leverage this proximity for cost-effective global shipping.</p>
+        </div>
+      </div>
+
+      <!-- UAE -->
+      <div class="market-entry reveal">
+        <div class="market-entry__meta">
+          <span class="market-entry__flag">🇦🇪</span>
+          <div class="market-entry__region">UAE · Sharjah</div>
+          <p class="market-entry__role">Regional Distribution Hub</p>
+          <div class="market-entry__stat-mini">
+            <div class="mini-stat">
+              <div class="mini-stat__val">DAT</div>
+              <div class="mini-stat__label">Via Partner</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat__val">MENA</div>
+              <div class="mini-stat__label">Gateway</div>
+            </div>
+          </div>
+        </div>
+        <div class="market-entry__body">
+          <h3>Strategic Importance</h3>
+          <p>Sharjah, UAE serves as our regional operations hub for the Middle East and North Africa. Positioned at the crossroads of Asia, Africa, and Europe, it allows us to distribute equipment efficiently across the entire MENA corridor.</p>
+
+          <h3>What We Do Here</h3>
+          <ul>
+            <li>Regional equipment holding and redistribution</li>
+            <li>Local client relationships and deal management</li>
+            <li>Coordination for onward shipment to Syria and broader MENA</li>
+            <li>Customs management for UAE import and re-export</li>
+          </ul>
+
+          <h3>Operational Partner</h3>
+          <p>We operate in the UAE through our regional partner DAT, whose local presence, licensing, and infrastructure give us full operational capability in the emirate — without the overhead of a full subsidiary.</p>
+        </div>
+      </div>
+
+      <!-- Syria -->
+      <div class="market-entry reveal">
+        <div class="market-entry__meta">
+          <span class="market-entry__flag">🇸🇾</span>
+          <div class="market-entry__region">Syria</div>
+          <p class="market-entry__role">End Market · Infrastructure</p>
+          <div class="market-entry__stat-mini">
+            <div class="mini-stat">
+              <div class="mini-stat__val">High</div>
+              <div class="mini-stat__label">Equipment Demand</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat__val">Direct</div>
+              <div class="mini-stat__label">Delivery Capability</div>
+            </div>
+          </div>
+        </div>
+        <div class="market-entry__body">
+          <h3>Market Context</h3>
+          <p>Syria represents one of the most significant infrastructure reconstruction opportunities in the region. The demand for heavy construction equipment is substantial — and TA Trading has both the market knowledge and trade routes to serve it effectively.</p>
+
+          <h3>Our Role</h3>
+          <ul>
+            <li>Direct delivery of construction equipment to end clients</li>
+            <li>Navigation of complex import regulations and trade compliance</li>
+            <li>Established relationships with buyers across the country</li>
+            <li>Support for large-scale infrastructure and rebuild projects</li>
+          </ul>
+
+          <h3>Trade Expertise</h3>
+          <p>Operating in this market requires deep regulatory knowledge, established trust, and reliable logistics partners. TA Trading has built exactly that over years of direct engagement — positioning us to serve buyers that most suppliers can't reach.</p>
+        </div>
+      </div>
+
+      <!-- MENA -->
+      <div class="market-entry reveal">
+        <div class="market-entry__meta">
+          <span class="market-entry__flag">🌍</span>
+          <div class="market-entry__region">MENA Region</div>
+          <p class="market-entry__role">Active & Expanding</p>
+          <div class="market-entry__stat-mini">
+            <div class="mini-stat">
+              <div class="mini-stat__val">MENA</div>
+              <div class="mini-stat__label">Region Coverage</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat__val">Any</div>
+              <div class="mini-stat__label">Destination</div>
+            </div>
+          </div>
+        </div>
+        <div class="market-entry__body">
+          <h3>Broader Regional Presence</h3>
+          <p>Beyond Syria and the UAE, TA Trading serves buyers across the broader Middle East and North Africa. Infrastructure investment across the region continues to drive strong demand for heavy construction equipment.</p>
+
+          <h3>Countries We Serve</h3>
+          <ul>
+            <li>Saudi Arabia — large-scale construction and Vision 2030 projects</li>
+            <li>Iraq — post-conflict reconstruction and infrastructure</li>
+            <li>Jordan — regional hub and transit market</li>
+            <li>Lebanon — private sector construction demand</li>
+            <li>Egypt — significant infrastructure development activity</li>
+            <li>North Africa — opportunistic and project-based</li>
+          </ul>
+
+          <h3>Our Advantage</h3>
+          <p>Through our UAE hub and established MENA trade relationships, we can deliver equipment to virtually any destination in the region competitively and compliantly. We understand local payment terms, import regulations, and commercial customs.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Summary ────────────────────────────────────────────── -->
+  <section class="markets-summary">
+    <div class="container">
+      <p class="label reveal" style="margin-bottom:16px;">Why It Works</p>
+      <h2 class="display-lg reveal reveal-delay-1">Our Trade<br/>Advantage</h2>
+      <div class="markets-summary__grid reveal reveal-delay-2">
+        <div class="summary-item">
+          <div class="summary-item__icon">🔗</div>
+          <div class="summary-item__title">End-to-End Control</div>
+          <p class="summary-item__desc">We manage the entire chain — source, freight, customs, delivery. No hand-offs to uncontrolled intermediaries.</p>
+        </div>
+        <div class="summary-item">
+          <div class="summary-item__icon">🌐</div>
+          <div class="summary-item__title">Bilateral Network</div>
+          <p class="summary-item__desc">Deep relationships on both sides — US sellers and MENA buyers — means we can move fast and price competitively.</p>
+        </div>
+        <div class="summary-item">
+          <div class="summary-item__icon">📋</div>
+          <div class="summary-item__title">Regulatory Expertise</div>
+          <p class="summary-item__desc">We navigate US export law and destination import regulations — so clients don't have to.</p>
+        </div>
+        <div class="summary-item">
+          <div class="summary-item__icon">📍</div>
+          <div class="summary-item__title">Strategic Locations</div>
+          <p class="summary-item__desc">SoCal for sourcing. Sharjah for regional distribution. Two hubs that cover the full trade corridor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ────────────────────────────────────────────────── -->
+  <section class="markets-cta">
+    <div class="container">
+      <div style="text-align:center; position:relative; z-index:1;" class="reveal">
+        <p class="label" style="margin-bottom:16px;">Operating in These Markets?</p>
+        <h2 class="display-lg" style="margin-bottom:24px;">Let's Talk<br/><span class="accent">Trade.</span></h2>
+        <p style="font-size:1rem; color:var(--muted); max-width:420px; margin:0 auto 36px; line-height:1.75;">
+          Whether you're sourcing for a project or looking for a reliable supply partner in the MENA region — reach out.
+        </p>
+        <a href="contact.html" class="btn btn-primary">
+          Contact Us
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo"><img src="assets/images/ta_logo_white.png" alt="TA Trading Inc" /></div>
+          <p class="footer__tagline">Industrial equipment. Global trade. Delivered with precision.</p>
+        </div>
+        <div>
+          <p class="footer__col-title">Navigate</p>
+          <div class="footer__links">
+            <a href="index.html">Home</a><a href="about.html">About</a>
+            <a href="services.html">Services</a><a href="markets.html">Markets</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer__col-title">Locations</p>
+          <div class="footer__contact-item"><strong>United States</strong>Southern California, USA</div>
+          <div class="footer__contact-item"><strong>United Arab Emirates</strong>Sharjah, UAE</div>
+        </div>
+        <div>
+          <p class="footer__col-title">Contact</p>
+          <div class="footer__contact-item"><strong>Email</strong><a href="mailto:info@tatrading.com" style="color:var(--muted)">info@tatrading.com</a></div>
+          <div class="footer__contact-item"><strong>Phone</strong><a href="tel:+17143889102" style="color:var(--muted)">+1 (714) 388-9102</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2024 TA Trading Inc. All rights reserved.</span>
+        <span>Est. 2003 · Southern California</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
+    document.getElementById('burger').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(r => io.observe(r));
+  </script>
+</body>
+</html>
